@@ -1,16 +1,6 @@
 {
   "documentaries": [
     {
-      "id": "life-on-the-char",
-      "title": "Life on the Char",
-      "location": "Kurigram, Bangladesh",
-      "year": 2025,
-      "cover": "https://picsum.photos/id/1036/1600/1000",
-      "summary": "Families who rebuild their homes every season on the shifting river islands of the Brahmaputra.",
-      "story": [
-        "Every monsoon, the river takes something back. Every winter, the people of the char rebuild.",
-        "I spent three months with four families, documenting how they live with uncertainty — and with hope."
-      ],
       "photos": [
         {
           "src": "https://picsum.photos/id/1040/1600/1000",
@@ -25,18 +15,16 @@
           "caption": "Children crossing to the mainland school."
         }
       ],
-      "pin": "{\"type\":\"Point\",\"coordinates\":[89.6295,25.8072]}"
+      "summary": "The history of the bell metal industry in Bengal dates back centuries. It flourished significantly during the Pala and Sena dynasties and maintained high prestige during the Mughal era. Historically, using Kasa utensils was considered a symbol of aristocracy and wealth among kings, landlords (zamindars), and noble families",
+      "story": [],
+      "pin": "{\"type\":\"Point\",\"coordinates\":[88.2786,24.5973]}",
+      "location": "Chapainawabganj",
+      "cover": "/images/uploads/20230319231416_img_0190.jpg",
+      "title": "Bell-Metal Craft",
+      "id": "bell-metal-craft",
+      "year": 2025
     },
     {
-      "id": "old-dhaka-hands",
-      "title": "Hands of Old Dhaka",
-      "location": "Dhaka, Bangladesh",
-      "year": 2024,
-      "cover": "https://picsum.photos/id/1067/1600/1000",
-      "summary": "Craftsmen of Puran Dhaka keeping centuries-old trades alive in narrow lanes.",
-      "story": [
-        "Behind every narrow lane of Old Dhaka is a workshop older than most of the buildings around it."
-      ],
       "photos": [
         {
           "src": "https://picsum.photos/id/1073/1600/1000",
@@ -47,7 +35,16 @@
           "caption": "Evening in the lanes."
         }
       ],
-      "pin": "{\"type\":\"Point\",\"coordinates\":[90.4106,23.7089]}"
+      "summary": "Craftsmen of Puran Dhaka keeping centuries-old trades alive in narrow lanes.",
+      "story": [
+        "Behind every narrow lane of Old Dhaka is a workshop older than most of the buildings around it."
+      ],
+      "pin": "{\"type\":\"Point\",\"coordinates\":[90.4106,23.7089]}",
+      "location": "Dhaka, Bangladesh",
+      "cover": "https://picsum.photos/id/1067/1600/1000",
+      "title": "Hands of Old Dhaka",
+      "id": "old-dhaka-hands",
+      "year": 2024
     }
   ]
 }
