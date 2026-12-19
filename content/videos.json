@@ -1,0 +1,28 @@
+{
+  "videos": [
+    {
+      "title": "Rhythm of the River",
+      "type": "Short Film",
+      "year": 2025,
+      "description": "A 6-minute film on the fishermen of the Meghna.",
+      "link": "",
+      "thumbnail": "https://picsum.photos/id/1016/1280/720"
+    },
+    {
+      "title": "Wedding Highlights — Ayesha & Rafi",
+      "type": "Wedding",
+      "year": 2025,
+      "description": "Cinematic highlight film, Dhaka.",
+      "link": "",
+      "thumbnail": "https://picsum.photos/id/1059/1280/720"
+    },
+    {
+      "title": "Brand Story — Local Tea Co.",
+      "type": "Commercial",
+      "year": 2024,
+      "description": "From the tea gardens of Sylhet to your cup.",
+      "link": "",
+      "thumbnail": "https://picsum.photos/id/1080/1280/720"
+    }
+  ]
+}

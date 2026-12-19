@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@500;600&family=Courier+Prime&family=Karla:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- FILM COUNTDOWN INTRO -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-leader">
+      <div class="intro-sweep"></div>
+      <div class="intro-ring"></div>
+      <span class="intro-num" id="introNum">3</span>
+    </div>
+    <p class="intro-skip">click to skip</p>
+  </div>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+  <!-- NAVIGATION -->
+  <header class="nav" id="nav">
+    <a href="#top" class="brand" id="brand"></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#photography">Photography</a>
+      <a href="#videography">Videography</a>
+      <a href="#documentary">Documentary</a>
+      <a href="#map">Map</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="viewfinder" aria-hidden="true">
+      <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+      <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+      <span class="vf-rec"><i></i>REC <b id="vfTime">00:00:00</b></span>
+      <span class="vf-info">ISO 400 &nbsp; f/2.8 &nbsp; 1/250 &nbsp; 35mm</span>
+      <span class="vf-focus"></span>
+      <span class="vf-battery"></span>
+    </div>
+    <div class="hero-content">
+      <p class="eyebrow" id="heroEyebrow"></p>
+      <h1 id="heroName"></h1>
+      <p class="hero-tagline" id="heroTagline"></p>
+      <div class="hero-cta">
+        <a href="#photography" class="btn">View Work</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+    <span class="date-stamp" id="dateStamp" aria-hidden="true"></span>
+    <a href="#photography" class="scroll-hint" aria-label="Scroll down">Scroll</a>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"></div></div>
+
+  <!-- PHOTOGRAPHY -->
+  <section class="section" id="photography">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Photography</h2>
+      <p class="section-sub" id="photoIntro"></p>
+    </div>
+    <div class="filters" id="photoFilters"></div>
+    <div class="masonry" id="photoGrid"></div>
+  </section>
+
+  <!-- VIDEOGRAPHY -->
+  <section class="section section-dark" id="videography">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Videography</h2>
+      <p class="section-sub" id="videoIntro"></p>
+    </div>
+    <div class="filmstrip">
+      <div class="filmstrip-label"><span>SAFETY FILM 400</span><span>&#9654; Scroll &rarr;</span></div>
+      <div class="video-grid" id="videoGrid"></div>
+    </div>
+  </section>
+
+  <!-- DOCUMENTARY -->
+  <section class="section" id="documentary">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Photo Documentary</h2>
+      <p class="section-sub" id="docIntro"></p>
+    </div>
+    <div class="doc-list" id="docList"></div>
+  </section>
+
+  <!-- MAP -->
+  <section class="section section-alt" id="map">
+    <div class="map-head">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2>Stories Across Bangladesh</h2>
+        <p class="section-sub">Every pin is a place I've been with my camera. Tap one to open its story.</p>
+      </div>
+      <div class="map-legend">
+        <p class="map-count" id="mapCount"></p>
+        <span><i class="lg-doc"></i>Documentary</span>
+        <span><i class="lg-photo"></i>Photograph</span>
+      </div>
+    </div>
+    <div class="map-frame">
+      <div id="bdMap" class="bd-map" aria-label="Map of places in Bangladesh"></div>
+      <span class="map-stamp">BANGLADESH · 23.68°N 90.35°E</span>
+      <button class="map-reset" id="mapReset" type="button">⟲ Reset</button>
+      <p class="map-hint" id="mapHint">Click the map to zoom with scroll</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="about">
+      <div class="about-img"><img id="aboutImg" alt="Portrait" loading="lazy" /></div>
+      <div class="about-text">
+        <span class="section-num">05</span>
+        <h2>About</h2>
+        <div id="aboutText"></div>
+        <ul class="about-stats" id="aboutStats"></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee marquee-reverse" aria-hidden="true"><div class="marquee-track"></div></div>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <span class="section-num">06</span>
+    <h2>Let's create something together</h2>
+    <p class="section-sub" id="contactIntro"></p>
+    <a class="contact-email" id="contactEmail"></a>
+    <p class="contact-phone" id="contactPhone"></p>
+    <div class="socials" id="socials"></div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> <span id="footerName"></span>. All rights reserved.</p>
+  </footer>
+
+  <!-- PHOTO LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <button class="lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+    <figure>
+      <img id="lbImg" alt="" />
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lb-next" id="lbNext" aria-label="Next">&#8250;</button>
+  </div>
+
+  <!-- VIDEO MODAL -->
+  <div class="video-modal" id="videoModal" aria-hidden="true">
+    <button class="lb-close" id="vmClose" aria-label="Close">&times;</button>
+    <div class="video-frame" id="videoFrame"></div>
+  </div>
+
+  <!-- DOCUMENTARY STORY VIEW -->
+  <div class="story" id="story" aria-hidden="true">
+    <button class="story-close" id="storyClose">&larr; Back</button>
+    <div class="story-inner" id="storyInner"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="effects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
