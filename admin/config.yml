@@ -1,7 +1,7 @@
 # ==================================================================
-# Admin panel (Decap CMS) er setting.
-# Online e newar shomoy shudhu niche "repo" line ta bodlate hobe:
-#   repo: <apnar-github-username>/<repository-nam>
+# অ্যাডমিন প্যানেল (Decap CMS)-এর সেটিং।
+# "name:" এর মান বদলাবেন না, ওয়েবসাইট ওগুলো দিয়েই লেখা খুঁজে পায়।
+# শুধু "label:" আর "hint:" বদলালে নিরাপদ।
 # ==================================================================
 backend:
   name: github
@@ -11,7 +11,7 @@ backend:
     update: "Update {{collection}} from admin panel"
     uploadMedia: "Upload {{path}}"
 
-# Nijer computer e test korar jonno (npx decap-server). Online e eta nijei bondho thake.
+# নিজের কম্পিউটারে পরীক্ষার জন্য (npx decap-server)। অনলাইনে এটা নিজেই বন্ধ থাকে।
 local_backend: true
 
 site_url: /
@@ -25,126 +25,133 @@ collections:
 
   # ---------------------------------------------------------------
   - name: "photography"
-    label: "📷 Photography"
+    label: "📷 ফটোগ্রাফি"
     editor: { preview: false }
     files:
       - name: "photos"
-        label: "Photo Gallery"
+        label: "ছবির গ্যালারি"
         file: "content/photos.json"
         fields:
-          - label: "Photos"
+          - label: "📷 গ্যালারির ছবিগুলো"
             name: "photos"
             widget: "list"
             add_to_top: true
-            label_singular: "Photo"
+            label_singular: "ছবি"
             summary: "{{fields.title}} — {{fields.category}}"
-            hint: "Notun photo upore jog hobe. Tene (drag kore) order bodlano jay."
+            hint: "নতুন ছবি সবার উপরে যোগ হয়। বাঁ দিকের = চিহ্ন ধরে টেনে ক্রম বদলানো যায়।"
             fields:
-              - { label: "Chobi", name: "src", widget: "image", hint: "2000px er beshi choura na, 500KB er kom hole bhalo." }
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Category", name: "category", widget: "string", hint: "Jemon: Street, Portrait, Landscape, Wedding. Notun nam dile notun filter button hobe." }
-              - { label: "Year", name: "year", widget: "number", value_type: "int", required: false }
-              - { label: "Jayga (optional)", name: "place", widget: "string", required: false, hint: "Jemon: Sreemangal, Moulvibazar" }
-              - { label: "Map e pin (optional)", name: "pin", widget: "map", type: "Point", decimals: 4, required: false, hint: "Map e Bangladesh e zoom kore jaygay click korun. Khali rakhle map e dekhabe na." }
+              - { label: "ছবি", name: "src", widget: "image", hint: "লম্বা দিক ২০০০px-এর বেশি না হলে ভালো (Lightroom: 2000px, quality 80)।" }
+              - { label: "শিরোনাম", name: "title", widget: "string", hint: "যেমন: Eyes of the Harvest" }
+              - { label: "ক্যাটাগরি", name: "category", widget: "string", hint: "যেমন: Portrait, Landscape, Rural Life, Street, Craft। নতুন নাম দিলে নতুন ফিল্টার বাটন তৈরি হবে।" }
+              - { label: "সাল", name: "year", widget: "number", value_type: "int", required: false }
+              - { label: "জায়গা", name: "place", widget: "string", required: false, hint: "যেমন: Sreemangal, Moulvibazar" }
+              - { label: "ম্যাপে পিন", name: "pin", widget: "map", type: "Point", decimals: 4, required: false, hint: "ম্যাপে বাংলাদেশে জুম করে জায়গায় ক্লিক করো। খালি রাখলে ম্যাপে দেখাবে না।" }
 
   # ---------------------------------------------------------------
   - name: "videography"
-    label: "🎬 Videography"
+    label: "🎬 ভিডিওগ্রাফি"
     editor: { preview: false }
     files:
       - name: "videos"
-        label: "Videos"
+        label: "ভিডিওগুলো"
         file: "content/videos.json"
         fields:
-          - label: "Videos"
+          - label: "🎬 ভিডিওগুলো"
             name: "videos"
             widget: "list"
             add_to_top: true
-            label_singular: "Video"
+            label_singular: "ভিডিও"
             summary: "{{fields.title}}"
             fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Type", name: "type", widget: "string", hint: "Jemon: Short Film, Wedding, Commercial, Event" }
-              - { label: "Year", name: "year", widget: "number", value_type: "int", required: false }
-              - { label: "Description", name: "description", widget: "text", required: false }
-              - { label: "YouTube / Vimeo link", name: "link", widget: "string", required: false, hint: "Jemon: https://youtu.be/xxxxxxxxxxx" }
-              - { label: "Thumbnail (optional)", name: "thumbnail", widget: "image", required: false, hint: "YouTube link dile khali rakhun, thumbnail nijei ashbe." }
+              - { label: "শিরোনাম", name: "title", widget: "string" }
+              - { label: "YouTube / Vimeo লিংক", name: "link", widget: "string", required: false, hint: "যেমন: https://youtu.be/xxxxxxxxxxx" }
+              - { label: "ধরন", name: "type", widget: "string", hint: "যেমন: Short Film, Wedding, Commercial, Event" }
+              - { label: "সাল", name: "year", widget: "number", value_type: "int", required: false }
+              - { label: "ছোট বর্ণনা", name: "description", widget: "text", required: false }
+              - { label: "থাম্বনেইল ছবি (ঐচ্ছিক)", name: "thumbnail", widget: "image", required: false, hint: "YouTube লিংক দিলে খালি রাখো, থাম্বনেইল নিজেই চলে আসবে।" }
 
   # ---------------------------------------------------------------
   - name: "documentary"
-    label: "🎞️ Photo Documentary"
+    label: "🎞️ ফটো ডকুমেন্টারি"
     editor: { preview: false }
     files:
       - name: "documentaries"
-        label: "Documentaries"
+        label: "ডকুমেন্টারিগুলো"
         file: "content/documentaries.json"
         fields:
-          - label: "Documentaries"
+          - label: "🎞️ ডকুমেন্টারিগুলো"
             name: "documentaries"
             widget: "list"
             add_to_top: true
-            label_singular: "Documentary"
+            label_singular: "ডকুমেন্টারি"
             summary: "{{fields.title}} — {{fields.location}}"
+            hint: "যে ডকুমেন্টারিতে কাজ করবে, তার নামের উপর ক্লিক করে খোলো।"
             fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "ID (link er jonno)", name: "id", widget: "string", pattern: ["^[a-z0-9-]+$", "Shudhu choto hater english okkhor, number ar - (jemon: life-on-the-char)"], hint: "Protita documentary r alada hote hobe." }
-              - { label: "Location", name: "location", widget: "string", required: false }
-              - { label: "Map e pin", name: "pin", widget: "map", type: "Point", decimals: 4, required: false, hint: "Map e Bangladesh e zoom kore jaygay click korun. Khali rakhle map e dekhabe na." }
-              - { label: "Year", name: "year", widget: "number", value_type: "int", required: false }
-              - { label: "Cover chobi", name: "cover", widget: "image" }
-              - { label: "Choto summary", name: "summary", widget: "text" }
-              - label: "Golpo (paragraph)"
+              - { label: "শিরোনাম", name: "title", widget: "string" }
+              - { label: "কভার ছবি", name: "cover", widget: "image" }
+              - label: "📸 গল্পের ছবি"
+                name: "photos"
+                widget: "list"
+                label_singular: "ছবি"
+                summary: "{{fields.caption}}"
+                hint: "\"Add ছবি\" চাপলে নতুন ছবির ঘর আসবে। ছবিগুলো এই ক্রমেই গল্পে দেখাবে, = চিহ্ন ধরে টেনে ক্রম বদলানো যায়।"
+                fields:
+                  - { label: "ছবি", name: "src", widget: "image" }
+                  - { label: "ক্যাপশন", name: "caption", widget: "text", required: false, hint: "ছবির নিচে যে লেখা দেখাবে।" }
+              - { label: "ছোট সারাংশ", name: "summary", widget: "text", hint: "ডকুমেন্টারির তালিকায় কভারের পাশে এই লেখা দেখাবে।" }
+              - label: "গল্পের লেখা"
                 name: "story"
                 widget: "list"
                 required: false
-                field: { label: "Paragraph", name: "paragraph", widget: "text" }
-              - label: "Story r chobi"
-                name: "photos"
-                widget: "list"
-                label_singular: "Chobi"
-                summary: "{{fields.caption}}"
-                fields:
-                  - { label: "Chobi", name: "src", widget: "image" }
-                  - { label: "Caption", name: "caption", widget: "text", required: false }
+                label_singular: "অনুচ্ছেদ"
+                hint: "গল্পের শুরুতে বড় অক্ষরে যে লেখা থাকবে। প্রতিটা অনুচ্ছেদ আলাদা ঘরে।"
+                field: { label: "অনুচ্ছেদ", name: "paragraph", widget: "text" }
+              - { label: "জায়গা", name: "location", widget: "string", required: false, hint: "যেমন: Kurigram, Bangladesh" }
+              - { label: "ম্যাপে পিন", name: "pin", widget: "map", type: "Point", decimals: 4, required: false, hint: "ম্যাপে বাংলাদেশে জুম করে জায়গায় ক্লিক করো। খালি রাখলে ম্যাপে দেখাবে না।" }
+              - { label: "সাল", name: "year", widget: "number", value_type: "int", required: false }
+              - { label: "লিংকের নাম (ইংরেজিতে)", name: "id", widget: "string", pattern: ["^[a-z0-9-]+$", "শুধু ছোট হাতের ইংরেজি অক্ষর, সংখ্যা আর - (যেমন: brass-makers-of-dhamrai)"], hint: "ওয়েবসাইটের লিংকে এটা ব্যবহার হয়। প্রতিটা ডকুমেন্টারির আলাদা হতে হবে, যেমন: brass-makers" }
 
   # ---------------------------------------------------------------
   - name: "settings"
-    label: "⚙️ Site Info"
+    label: "⚙️ সাইটের তথ্য"
     editor: { preview: false }
     files:
       - name: "site"
-        label: "Nam, About, Contact"
+        label: "নাম, About, যোগাযোগ"
         file: "content/site.json"
         fields:
-          - { label: "Nam", name: "name", widget: "string" }
-          - { label: "Role", name: "role", widget: "string" }
-          - { label: "Tagline", name: "tagline", widget: "string" }
-          - { label: "Homepage er boro chobi", name: "heroImage", widget: "image" }
-          - { label: "About er portrait", name: "aboutImage", widget: "image" }
-          - { label: "Photography section er lekha", name: "photoIntro", widget: "text", required: false }
-          - { label: "Videography section er lekha", name: "videoIntro", widget: "text", required: false }
-          - { label: "Documentary section er lekha", name: "documentaryIntro", widget: "text", required: false }
-          - label: "About (paragraph)"
+          - { label: "নাম", name: "name", widget: "string" }
+          - { label: "পরিচয় (নামের উপরের লাইন)", name: "role", widget: "string" }
+          - { label: "ট্যাগলাইন", name: "tagline", widget: "string" }
+          - { label: "হোমপেজের বড় ছবি", name: "heroImage", widget: "image" }
+          - { label: "About-এর ছবি (তোমার নিজের ছবি)", name: "aboutImage", widget: "image" }
+          - { label: "ফটোগ্রাফি অংশের লেখা", name: "photoIntro", widget: "text", required: false }
+          - { label: "ভিডিওগ্রাফি অংশের লেখা", name: "videoIntro", widget: "text", required: false }
+          - { label: "ডকুমেন্টারি অংশের লেখা", name: "documentaryIntro", widget: "text", required: false }
+          - label: "About (অনুচ্ছেদ)"
             name: "about"
             widget: "list"
-            field: { label: "Paragraph", name: "paragraph", widget: "text" }
-          - label: "Number (About er niche)"
+            label_singular: "অনুচ্ছেদ"
+            field: { label: "অনুচ্ছেদ", name: "paragraph", widget: "text" }
+          - label: "সংখ্যা (About-এর নিচে)"
             name: "stats"
             widget: "list"
             required: false
-            hint: "Khali rakhle dekhabe na. Jemon: 5+ / Years"
+            label_singular: "সংখ্যা"
+            hint: "খালি রাখলে দেখাবে না। যেমন: 5+ / Years"
             summary: "{{fields.number}} {{fields.label}}"
             fields:
-              - { label: "Number", name: "number", widget: "string" }
-              - { label: "Label", name: "label", widget: "string" }
-          - { label: "Contact er lekha", name: "contactIntro", widget: "text", required: false }
-          - { label: "Email", name: "email", widget: "string" }
-          - { label: "Phone", name: "phone", widget: "string", required: false }
-          - label: "Social links"
+              - { label: "সংখ্যা", name: "number", widget: "string" }
+              - { label: "লেখা", name: "label", widget: "string" }
+          - { label: "যোগাযোগ অংশের লেখা", name: "contactIntro", widget: "text", required: false }
+          - { label: "ইমেইল", name: "email", widget: "string" }
+          - { label: "ফোন", name: "phone", widget: "string", required: false }
+          - label: "সোশ্যাল লিংক"
             name: "socials"
             widget: "list"
+            label_singular: "লিংক"
             summary: "{{fields.name}}"
-            hint: "Link khali rakhle website e dekhabe na."
+            hint: "লিংক খালি রাখলে ওয়েবসাইটে দেখাবে না।"
             fields:
-              - { label: "Nam", name: "name", widget: "string" }
-              - { label: "Link", name: "url", widget: "string", required: false }
+              - { label: "নাম", name: "name", widget: "string" }
+              - { label: "লিংক", name: "url", widget: "string", required: false }
